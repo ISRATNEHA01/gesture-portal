@@ -1,0 +1,6 @@
+{
+  "name": "Gesture Portal",
+  "description": "A futuristic real-time gesture-controlled portal utilizing webcam and MediaPipe Gesture Recognizer.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

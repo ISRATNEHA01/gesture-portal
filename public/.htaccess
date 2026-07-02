@@ -1,0 +1,52 @@
+# Apache Configuration for Gesture Portal
+# Place this file in your deployment root directory
+
+# Enable mod_rewrite for SPA routing
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # Don't rewrite files or folders that exist
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  
+  # Rewrite all requests to index.html for SPA routing
+  RewriteRule ^(.*)$ index.html [L]
+</IfModule>
+
+# Set proper headers for camera access and security
+<IfModule mod_headers.c>
+  # Allow camera and microphone permissions
+  Header set Permissions-Policy "camera=*, microphone=*"
+  
+  # Required for SharedArrayBuffer (used by MediaPipe)
+  Header set Cross-Origin-Embedder-Policy "require-corp"
+  Header set Cross-Origin-Opener-Policy "same-origin"
+  
+  # Security headers
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Cache policy for assets
+<FilesMatch "\.(jpg|jpeg|png|gif|svg|ico|webp|woff|woff2|ttf|eot)$">
+  Header set Cache-Control "max-age=31536000, public, immutable"
+</FilesMatch>
+
+<FilesMatch "\.(js|css)$">
+  Header set Cache-Control "max-age=31536000, public, immutable"
+</FilesMatch>
+
+<FilesMatch "^index\.html$">
+  Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0, public"
+</FilesMatch>
+
+# Ensure manifest.json is served with correct MIME type
+AddType application/manifest+json .webmanifest .manifest
